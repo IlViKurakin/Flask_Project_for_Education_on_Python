@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Список дел 📝</h1>
+
+<form method="POST" action="{{ url_for('add_task') }}">
+    <input type="text" name="title" placeholder="Новая задача..." required>
+    <button type="submit">Добавить</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        <span class="{{ 'done' if task.done else '' }}">{{ task.title }}</span>
+        <a href="{{ url_for('toggle_task', task_id=task.id) }}">✏️</a>
+        <a href="{{ url_for('delete_task', task_id=task.id) }}">❌</a>
+    </li>
+    {% else %}
+    <li>Задач пока нет — добавь первую!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
